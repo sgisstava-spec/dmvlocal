@@ -1,0 +1,2524 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DmV Control v3.0 | SGO Enterprise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+    /* ================================================================
+   DmV Control v3.0 — SISTEMA PREMIUM (MODULAR APPSCRIPT VERSION)
+   Archivo: Styles.html
+   ================================================================ */
+
+    :root {
+        --bg-primary: #0f172a;
+        --bg-secondary: #0b1121;
+        --bg-card: rgba(30, 41, 59, 0.7);
+        --bg-input: rgba(15, 23, 42, 0.6);
+        --border-color: rgba(255, 255, 255, 0.1);
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --accent-primary: #38bdf8;
+        --accent-secondary: #818cf8;
+        --accent-success: #34d399;
+        --accent-warning: #fbbf24;
+        --accent-danger: #f87171;
+        --accent-orange: #fb923c;
+        --accent-purple: #c084fc;
+        --accent-teal: #2dd4bf;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 20px;
+        --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.2);
+        --shadow-elevated: 0 10px 40px rgba(0, 0, 0, 0.5);
+        --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        --font-main: 'IBM Plex Sans', sans-serif;
+        --bottom-nav-height: 56px;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    html {
+        font-size: 15px;
+    }
+
+    body {
+        font-family: var(--font-main);
+        background: radial-gradient(circle at top right, #1e1b4b, #0f172a);
+        color: var(--text-primary);
+        height: 100vh;
+        width: 100vw;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    .flex {
+        display: flex;
+    }
+
+    .items-center {
+        align-items: center;
+    }
+
+    .gap-sm {
+        gap: 8px;
+    }
+
+    .gap-md {
+        gap: 16px;
+    }
+
+    .w-full {
+        width: 100%;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .text-sm {
+        font-size: 0.8rem;
+    }
+
+    .text-xs {
+        font-size: 0.72rem;
+    }
+
+    .text-muted {
+        color: var(--text-muted);
+    }
+
+    .mt-1 {
+        margin-top: 8px;
+    }
+
+    .mt-2 {
+        margin-top: 16px;
+    }
+
+    .mb-1 {
+        margin-bottom: 8px;
+    }
+
+    .mb-2 {
+        margin-bottom: 16px;
+    }
+
+    .p-1 {
+        padding: 8px;
+    }
+
+    .p-2 {
+        padding: 16px;
+    }
+
+    /* --- BUTTONS --- */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: var(--radius-sm);
+        font-family: var(--font-main);
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all var(--transition);
+    }
+
+    .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .btn-primary {
+        background: var(--accent-primary);
+        color: #0b1121;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+        filter: brightness(1.15);
+        transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text-primary);
+        border: 1px solid var(--border-color);
+    }
+
+    .btn-danger {
+        background: var(--accent-danger);
+        color: #fff;
+    }
+
+    .btn-block {
+        width: 100%;
+    }
+
+    .btn-sm {
+        padding: 6px 12px;
+        font-size: 0.78rem;
+    }
+
+    .btn-icon {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border-radius: var(--radius-sm);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-color);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+    }
+
+    /* --- FORMS --- */
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        background: var(--bg-input);
+        color: var(--text-primary);
+        font-family: var(--font-main);
+        font-size: 0.9rem;
+        transition: border-color var(--transition);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+        outline: none;
+        border-color: var(--accent-primary);
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .form-textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 12px;
+    }
+
+    .form-row .form-group {
+        flex: 1;
+    }
+
+    /* --- CARDS --- */
+    .card {
+        background: var(--bg-card);
+        backdrop-filter: blur(12px);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        border: 1px solid var(--border-color);
+        margin-bottom: 16px;
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-title {
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .card-subtitle {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+
+    /* --- TABLES --- */
+    .table-wrap {
+        overflow-x: auto;
+        border-radius: var(--radius-sm);
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+    }
+
+    .table th,
+    .table td {
+        padding: 10px 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .table th {
+        font-weight: 600;
+        color: var(--text-muted);
+        white-space: nowrap;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .table tbody tr:hover {
+        background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* --- BADGES --- */
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .badge-green {
+        background: rgba(52, 211, 153, 0.15);
+        color: var(--accent-success);
+    }
+
+    .badge-blue {
+        background: rgba(56, 189, 248, 0.15);
+        color: var(--accent-primary);
+    }
+
+    .badge-orange {
+        background: rgba(251, 146, 60, 0.15);
+        color: var(--accent-orange);
+    }
+
+    .badge-red {
+        background: rgba(248, 113, 113, 0.15);
+        color: var(--accent-danger);
+    }
+
+    .badge-purple {
+        background: rgba(192, 132, 252, 0.12);
+        color: var(--accent-purple);
+    }
+
+    .badge-yellow {
+        background: rgba(251, 191, 36, 0.15);
+        color: var(--accent-warning);
+    }
+
+    .badge-teal {
+        background: rgba(45, 212, 191, 0.15);
+        color: var(--accent-teal);
+    }
+
+    /* --- ALERTS --- */
+    .alert-strip {
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        margin-bottom: 12px;
+        font-size: 0.85rem;
+        border-left: 3px solid;
+    }
+
+    .alert-green {
+        background: rgba(52, 211, 153, 0.08);
+        color: var(--accent-success);
+        border-color: var(--accent-success);
+    }
+
+    .alert-blue {
+        background: rgba(56, 189, 248, 0.08);
+        color: var(--accent-primary);
+        border-color: var(--accent-primary);
+    }
+
+    .alert-orange {
+        background: rgba(251, 146, 60, 0.08);
+        color: var(--accent-orange);
+        border-color: var(--accent-orange);
+    }
+
+    .alert-red {
+        background: rgba(248, 113, 113, 0.08);
+        color: var(--accent-danger);
+        border-color: var(--accent-danger);
+    }
+
+    /* --- STATS GRID --- */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .stat-card {
+        background: var(--bg-card);
+        backdrop-filter: blur(6px);
+        border-radius: var(--radius-md);
+        padding: 18px;
+        border: 1px solid var(--border-color);
+        border-left: 4px solid var(--accent-primary);
+    }
+
+    .stat-label {
+        display: block;
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 4px;
+    }
+
+    .stat-value {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: var(--text-primary);
+    }
+
+    /* --- TOASTS --- */
+    #toastContainer {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .toast {
+        padding: 12px 18px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-card);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--border-color);
+        font-size: 0.85rem;
+        animation: slideIn 0.3s ease;
+        box-shadow: var(--shadow-elevated);
+    }
+
+    .toast-success,
+    .toast.success {
+        border-left: 4px solid var(--accent-success);
+    }
+
+    .toast-error,
+    .toast.error {
+        border-left: 4px solid var(--accent-danger);
+    }
+
+    .toast-info,
+    .toast.info {
+        border-left: 4px solid var(--accent-primary);
+    }
+
+    .toast-warning,
+    .toast.warning {
+        border-left: 4px solid var(--accent-warning);
+    }
+
+    @keyframes slideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    /* --- MODALS --- */
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.active {
+        display: flex;
+    }
+
+    .modal {
+        background: #1e293b;
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        max-width: 550px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow-elevated);
+        animation: modalIn 0.2s ease;
+    }
+
+    @keyframes modalIn {
+        from {
+            transform: scale(0.95);
+            opacity: 0;
+        }
+
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+
+    .modal-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .modal-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text-muted);
+        line-height: 1;
+    }
+
+    .modal-body {
+        margin-bottom: 20px;
+    }
+
+    .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    /* --- LOGIN SCREEN --- */
+    #screen-login {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .login-banner {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .login-banner h1 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .login-banner p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    .login-container {
+        display: flex;
+        justify-content: center;
+    }
+
+    .login-box {
+        background: var(--bg-card);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border-color);
+        padding: 40px;
+        border-radius: 24px;
+        width: 100%;
+        max-width: 400px;
+        box-shadow: var(--shadow-elevated);
+        text-align: center;
+    }
+
+    .login-box h2 {
+        margin-bottom: 8px;
+    }
+
+    .login-box p {
+        color: var(--text-muted);
+        margin-bottom: 20px;
+    }
+
+    .pin-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin: 20px 0;
+    }
+
+    .pin-digit {
+        width: 100% !important;
+        height: 60px !important;
+        background: var(--bg-secondary) !important;
+        border: 2px solid var(--border-color) !important;
+        border-radius: 12px !important;
+        color: #fff !important;
+        font-size: 1.5rem !important;
+        text-align: center !important;
+        font-family: var(--font-main);
+        transition: all var(--transition);
+    }
+
+    .pin-digit:focus {
+        border-color: var(--accent-primary) !important;
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+        outline: none;
+    }
+
+    .error-msg {
+        color: var(--accent-danger);
+        font-size: 0.8rem;
+        min-height: 20px;
+    }
+
+    /* --- APP LAYOUT --- */
+    #app-shell {
+        display: flex;
+        height: 100vh;
+        width: 100vw;
+    }
+
+    .sidebar {
+        width: 260px;
+        background: var(--bg-secondary);
+        border-right: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+        z-index: 200;
+    }
+
+    .sidebar-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .logo {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--accent-primary);
+    }
+
+    .logo span {
+        font-weight: 400;
+        color: var(--text-secondary);
+    }
+
+    .sidebar-nav {
+        flex: 1;
+        overflow-y: auto;
+        padding: 8px 0;
+    }
+
+    .nav-section {
+        margin-bottom: 8px;
+    }
+
+    .nav-section-title {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: rgba(255, 255, 255, 0.3);
+        padding: 12px 20px 6px;
+    }
+
+    .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 16px;
+        margin: 2px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all var(--transition);
+        color: var(--text-muted);
+        font-size: 0.85rem;
+    }
+
+    .nav-item:hover {
+        background: rgba(56, 189, 248, 0.08);
+        color: var(--text-primary);
+    }
+
+    .nav-item.active {
+        background: rgba(56, 189, 248, 0.15);
+        color: var(--accent-primary);
+        font-weight: 600;
+    }
+
+    .nav-item svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+        padding: 16px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+        background: var(--accent-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.8rem;
+        color: #0b1121;
+        flex-shrink: 0;
+    }
+
+    .user-details {
+        flex: 1;
+        overflow: hidden;
+    }
+
+    .user-name {
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .user-status {
+        font-size: 0.7rem;
+        color: var(--accent-success);
+    }
+
+    .btn-logout {
+        background: none;
+        border: 1px solid rgba(248, 113, 113, 0.3);
+        color: var(--accent-danger);
+        padding: 8px;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        font-size: 0.8rem;
+        transition: all var(--transition);
+    }
+
+    .btn-logout:hover {
+        background: rgba(248, 113, 113, 0.1);
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 199;
+        display: none;
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    .main-content {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .topbar {
+        height: 60px;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-color);
+        flex-shrink: 0;
+    }
+
+    .topbar-title {
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .topbar-date {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+    }
+
+    .topbar-role-badge {
+        display: inline-flex;
+    }
+
+    .btn-hamburger {
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        cursor: pointer;
+        font-size: 1.3rem;
+        padding: 8px;
+        display: none;
+    }
+
+    .page-content {
+        flex: 1;
+        padding: 24px;
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        overflow-y: auto;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--text-muted);
+    }
+
+    /* --- BOTTOM NAV (MOBILE) --- */
+    .bottom-nav {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: var(--bottom-nav-height);
+        background: var(--bg-secondary);
+        border-top: 1px solid var(--border-color);
+        justify-content: space-around;
+        align-items: center;
+        z-index: 100;
+    }
+
+    .bottom-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        font-size: 0.6rem;
+        color: var(--text-muted);
+        cursor: pointer;
+        padding: 6px;
+    }
+
+    .bottom-nav-item.active {
+        color: var(--accent-primary);
+    }
+
+    .bottom-nav-item svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 768px) {
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            transform: translateX(-100%);
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .btn-hamburger {
+            display: block;
+        }
+
+        .bottom-nav {
+            display: flex;
+        }
+
+        .page-content {
+            padding: 16px;
+            padding-bottom: calc(var(--bottom-nav-height) + 16px);
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .login-banner h1 {
+            font-size: 1.6rem;
+        }
+
+        .login-box {
+            padding: 28px;
+        }
+    }
+</style>
+</head>
+<body>
+    <div id="toastContainer"></div>
+
+    <!-- Modales -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modalContent"></div>
+    </div>
+
+    <!-- Pantalla de Login -->
+    <div id="screen-login" class="screen">
+        <div class="login-banner">
+            <h1>DmV Control</h1>
+            <p>Infraestructura y Mantenimiento · SASISOPA</p>
+        </div>
+        <div class="login-container">
+            <div class="login-box">
+                <h2>Bienvenido</h2>
+                <p>Ingrese su PIN de 4 dígitos</p>
+                <div class="pin-grid">
+                    <input type="password" maxlength="1" class="pin-digit" inputmode="numeric" autofocus>
+                    <input type="password" maxlength="1" class="pin-digit" inputmode="numeric">
+                    <input type="password" maxlength="1" class="pin-digit" inputmode="numeric">
+                    <input type="password" maxlength="1" class="pin-digit" inputmode="numeric">
+                </div>
+                <div id="loginError" class="error-msg"></div>
+                <button class="btn btn-primary btn-block" id="btnLogin" style="margin-top:16px;">Ingresar</button>
+                <p class="text-sm text-muted mt-2">GENCO · Dev Sergio A Jiménez</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Shell -->
+    <div id="app-shell" style="display:none;">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">DMV <span>Control</span></div>
+            </div>
+            <nav class="sidebar-nav" id="sidebarNav"></nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar"></div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">Cargando...</div>
+                        <div class="user-status">En línea</div>
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                    <span id="topbarRoleBadge" style="display:none"></span>
+                </div>
+                <button class="btn-logout" onclick="App.logout()">Cerrar Sesión</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <button class="btn-hamburger" id="btnHamburger">☰</button>
+                    <h2 class="topbar-title" id="topbarTitle">Dashboard</h2>
+                </div>
+                <div class="topbar-date" id="topbarDate"></div>
+            </header>
+            <div class="page-content" id="pageContent"></div>
+        </main>
+
+        <nav class="bottom-nav" id="bottomNav"></nav>
+    </div>
+
+    
+    
+    
+    
+
+    <script>
+        window.onload = () => App.init();
+    </script>
+
+    <script>
+    /* ================================================================
+       AppCore.html — Motor central JS DmV Control v3.0
+       Contiene: DB, App, gasCall, helpers
+       Basado en: index_FINAL.txt + seed original
+       ================================================================ */
+
+    const DB = {
+        usuarios: [], tramos: [], actividades: [], patrullajes: [], hallazgos: [],
+        ast: [], stopWork: [], capacitaciones: [], aptMedicas: [], inspecciones: [],
+        permisosTrabajo: [], emergencias: [], programaSalud: [], auditorias: [],
+        listadoMaestro: [], incidentes: [], platicas: [], entregaEPP: [],
+        personalCampo: [], inventario: [], valesHerramienta: [], movimientosInventario: [],
+        actosInseguros: [], condicionesInseguras: [], planTrabajo: [],
+        sasisopa: [
+            { id: 'S01', elemento: '1. Política de seguridad', cumplimiento: 0 },
+            { id: 'S02', elemento: '2. Identificación de peligros y análisis de riesgo', cumplimiento: 0 },
+            { id: 'S03', elemento: '3. Marco normativo y regulatorio', cumplimiento: 0 },
+            { id: 'S04', elemento: '4. Competencia del personal', cumplimiento: 0 },
+            { id: 'S05', elemento: '5. Integridad mecánica', cumplimiento: 0 },
+            { id: 'S06', elemento: '6. Seguridad en contratistas', cumplimiento: 0 },
+            { id: 'S07', elemento: '7. Procedimientos operativos', cumplimiento: 0 },
+            { id: 'S08', elemento: '8. Administración del cambio', cumplimiento: 0 },
+            { id: 'S09', elemento: '9. Plan de respuesta a emergencias', cumplimiento: 0 },
+            { id: 'S10', elemento: '10. Monitoreo, verificación y evaluación', cumplimiento: 0 },
+            { id: 'S11', elemento: '11. Auditorías', cumplimiento: 0 },
+            { id: 'S12', elemento: '12. Investigación de incidentes', cumplimiento: 0 },
+            { id: 'S13', elemento: '13. Revisión por la dirección', cumplimiento: 0 },
+            { id: 'S14', elemento: '14. Información y documentación', cumplimiento: 0 },
+            { id: 'S15', elemento: '15. Mejora continua', cumplimiento: 0 },
+            { id: 'S16', elemento: '16. Control operativo', cumplimiento: 0 },
+            { id: 'S17', elemento: '17. Diseño de instalaciones', cumplimiento: 0 },
+            { id: 'S18', elemento: '18. Comunicación y participación', cumplimiento: 0 },
+        ],
+        epp: [
+            { puesto: 'Supervisor de Campo', items: ['Casco', 'Lentes', 'Guantes', 'Botas', 'Chaleco', 'Radio', 'Protección auditiva'] },
+            { puesto: 'Segurista HSE', items: ['Casco', 'Lentes', 'Guantes', 'Botas', 'Chaleco', 'Detector de gas', 'Protección auditiva', 'Botiquín'] },
+            { puesto: 'Líder de Cuadrilla', items: ['Casco', 'Lentes', 'Guantes', 'Botas', 'Chaleco', 'Protección auditiva'] },
+            { puesto: 'Patrullero', items: ['Casco', 'Lentes', 'Botas', 'Chaleco'] },
+            { puesto: 'Ayudante General', items: ['Casco', 'Lentes', 'Guantes', 'Botas', 'Chaleco'] },
+        ],
+        nomMatriz: [
+            { nom: 'NOM-020-ASEA-2016', titulo: 'Transporte de gas natural por ducto — DmV', modulo: 'Patrullajes, Hallazgos, AST', cumplimiento: 0, estado: 'Pendiente' },
+            { nom: 'NOM-001-STPS-2008', titulo: 'Condiciones de seguridad — Edificios y áreas', modulo: 'Inspecciones, Hallazgos', cumplimiento: 0, estado: 'Pendiente' },
+            { nom: 'NOM-002-STPS-2010', titulo: 'Prevención y protección contra incendios', modulo: 'Inspecciones, Emergencias, Capacitaciones', cumplimiento: 0, estado: 'Pendiente' },
+            { nom: 'NOM-017-STPS-2008', titulo: 'Equipo de protección personal', modulo: 'Entrega EPP, Inspecciones EPP', cumplimiento: 0, estado: 'Pendiente' },
+            { nom: 'NOM-030-STPS-2009', titulo: 'Servicios preventivos de seguridad y salud', modulo: 'Programa Salud, Aptitudes, Capacitaciones', cumplimiento: 0, estado: 'Pendiente' },
+        ],
+        kpis: { astRealizados: 0, astProgramados: 0, capVigentes: 0, capTotal: 0, aptVigentes: 0, aptTotal: 0, obsPreventivas: 0, incidentes: 0, accidentes: 0, diasPerdidos: 0, stopWorkCount: 0 },
+        catalogoActividades: [],
+        planCapacitacion: [],
+        bancoPlaticas: [],
+        auditLog: [],
+        catalogoActivos: []
+    };
+
+    const IS_GAS = (typeof google !== 'undefined' && typeof google.script !== 'undefined');
+
+    // --- Helpers ---
+    function $(id) { return document.getElementById(id); }
+    function html(el, content) { if (typeof el === 'string') el = $(el); if (el) el.innerHTML = content; }
+    function todayStr() { return new Date().toISOString().split('T')[0]; }
+
+    function toast(msg, type = 'success') {
+        const container = $('toastContainer');
+        if (!container) return;
+        const t = document.createElement('div');
+        t.className = `toast toast-${type}`;
+        t.textContent = msg;
+        container.appendChild(t);
+        setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 3500);
+    }
+
+    function openModal(title, bodyHTML, footerHTML = '') {
+        const overlay = $('modalOverlay');
+        $('modalContent').innerHTML = `
+            <div class="modal-header"><span class="modal-title">${title}</span><button class="modal-close" onclick="closeModal()">✕</button></div>
+            <div class="modal-body">${bodyHTML}</div>
+            ${footerHTML ? `<div class="modal-footer">${footerHTML}</div>` : ''}
+        `;
+        overlay.classList.add('active');
+    }
+    function closeModal() { $('modalOverlay').classList.remove('active'); }
+
+    function getTramoName(id) { return (DB.tramos.find(t => t.id === id || t.ID === id) || {}).nombre || (DB.tramos.find(t => t.id === id || t.ID === id) || {}).Nombre || id; }
+    function getLiderName(id) { return (DB.usuarios.find(u => u.id === id || u.ID === id) || {}).nombre || (DB.usuarios.find(u => u.id === id || u.ID === id) || {}).Nombre || id; }
+
+    /* ================================================================
+       LOCAL ENGINE — Persiste en localStorage, simula backend
+       ================================================================ */
+    const LS_KEY = 'dmv_control_db';
+
+    function localSave() {
+        try { localStorage.setItem(LS_KEY, JSON.stringify(DB)); } catch (e) { console.warn('localStorage lleno', e); }
+    }
+
+    function localLoad() {
+        try {
+            const raw = localStorage.getItem(LS_KEY);
+            if (raw) {
+                const saved = JSON.parse(raw);
+                Object.keys(saved).forEach(k => { if (DB.hasOwnProperty(k)) DB[k] = saved[k]; });
+                return true;
+            }
+        } catch (e) { console.warn('Error leyendo localStorage', e); }
+        return false;
+    }
+
+    function localSeed() {
+        // Solo se ejecuta la primera vez (sin datos en localStorage)
+        // ALINEADO CON PROYECTO DMV - ANEXO 1
+        // ESTRUCTURA ESTRICTA: 1 Supervisor, 1 Líder, 1 Segurista por ACTIVO
+        DB.usuarios = [
+            // ADMIN
+            { ID: 'U001', Nombre: 'Sergio A. Jiménez', Rol: 'ADMIN', PIN: '1234', Iniciales: 'SJ', Activo: true, Puesto: 'Gerente de Proyecto', activoAsignado: 'TODOS' },
+
+            // GDN (ACT-01)
+            { ID: 'U010', Nombre: 'Javier Soto', Rol: 'SUPERVISOR', PIN: '1010', Iniciales: 'JS', Activo: true, Puesto: 'Supervisor GDN', activoAsignado: 'ACT-01' },
+            { ID: 'U004', Nombre: 'Pedro Hernández', Rol: 'LIDER', PIN: '4444', Iniciales: 'PH', Activo: true, Puesto: 'Líder GDN', activoAsignado: 'ACT-01' },
+            { ID: 'U012', Nombre: 'Mónica Ruiz', Rol: 'SEGURISTA', PIN: '1212', Iniciales: 'MR', Activo: true, Puesto: 'Segurista GDN', activoAsignado: 'ACT-01' },
+
+            // DEN (ACT-02)
+            { ID: 'U002', Nombre: 'Carlos Mendoza', Rol: 'SUPERVISOR', PIN: '2222', Iniciales: 'CM', Activo: true, Puesto: 'Supervisor DEN', activoAsignado: 'ACT-02' },
+            { ID: 'U005', Nombre: 'Miguel Ángel López', Rol: 'LIDER', PIN: '5555', Iniciales: 'ML', Activo: true, Puesto: 'Líder DEN', activoAsignado: 'ACT-02' },
+            { ID: 'U003', Nombre: 'Laura García', Rol: 'SEGURISTA', PIN: '3333', Iniciales: 'LG', Activo: true, Puesto: 'Segurista DEN', activoAsignado: 'ACT-02' },
+
+            // GDT (ACT-03)
+            { ID: 'U011', Nombre: 'Raúl Vargas', Rol: 'SUPERVISOR', PIN: '1111', Iniciales: 'RV', Activo: true, Puesto: 'Supervisor GDT', activoAsignado: 'ACT-03' },
+            { ID: 'U007', Nombre: 'Ana Martínez', Rol: 'LIDER', PIN: '7777', Iniciales: 'AM', Activo: true, Puesto: 'Líder GDT', activoAsignado: 'ACT-03' },
+            { ID: 'U013', Nombre: 'Sofía Castro', Rol: 'SEGURISTA', PIN: '1313', Iniciales: 'SC', Activo: true, Puesto: 'Segurista GDT', activoAsignado: 'ACT-03' },
+        ];
+
+        // TRAMOS REALES
+        DB.tramos = [
+            { ID: 'TRAMO_GDN_01', Nombre: 'Tramo Único GDN', ActivoID: 'ACT-01', KmInicio: 0, KmFin: 116.78, Valvulas: 'MLV-01011 a MLV-01013' },
+            { ID: 'TRAMO_DEN_01', Nombre: 'Tramo Norte DEN', ActivoID: 'ACT-02', KmInicio: 0, KmFin: 184.50, Valvulas: 'MLV-2011 a MLV-2111' },
+            { ID: 'TRAMO_DEN_02', Nombre: 'Tramo Sur DEN', ActivoID: 'ACT-02', KmInicio: 184.50, KmFin: 452.46, Valvulas: 'MLV-2212 a MLV-2215' },
+            { ID: 'TRAMO_GDT_01', Nombre: 'Tramo Único GDT', ActivoID: 'ACT-03', KmInicio: 0, KmFin: 114.24, Valvulas: 'MLV-0101 a MLV-0103' }
+        ];
+
+        DB.activos = [
+            { ID: 'ACT-01', Nombre: 'GDN (Gasoducto del Noreste)', Longitud: 116.78 },
+            { ID: 'ACT-02', Nombre: 'DEN (Ductos del Norte)', Longitud: 452.46 },
+            { ID: 'ACT-03', Nombre: 'GDT (Gasoducto del Tamaulipas)', Longitud: 114.24 }
+        ];
+
+        DB.personalCampo = [
+            // GDN
+            { ID: 'PC01', Nombre: 'José Ramírez', Puesto: 'Ayudante General', Cuadrilla: 'GDN', Activo: true },
+            { ID: 'PC02', Nombre: 'Luis Fernández', Puesto: 'Ayudante General', Cuadrilla: 'GDN', Activo: true },
+            { ID: 'PC03', Nombre: 'Marco Polo', Puesto: 'Ayudante General', Cuadrilla: 'GDN', Activo: true },
+            // DEN
+            { ID: 'PC04', Nombre: 'Francisco Torres', Puesto: 'Ayudante General', Cuadrilla: 'DEN', Activo: true },
+            { ID: 'PC05', Nombre: 'Daniel Morales', Puesto: 'Ayudante General', Cuadrilla: 'DEN', Activo: true },
+            { ID: 'PC06', Nombre: 'Esteban Quito', Puesto: 'Ayudante General', Cuadrilla: 'DEN', Activo: true },
+            // GDT
+            { ID: 'PC07', Nombre: 'Alejandro Ruiz', Puesto: 'Ayudante General', Cuadrilla: 'GDT', Activo: true },
+            { ID: 'PC08', Nombre: 'Benito Juárez', Puesto: 'Ayudante General', Cuadrilla: 'GDT', Activo: true },
+            { ID: 'PC09', Nombre: 'Carlos Salinas', Puesto: 'Ayudante General', Cuadrilla: 'GDT', Activo: true },
+        ];
+
+        DB.actividades = [
+            // Actividad de prueba real
+            { ID: 'ACT-001', Tipo: 'Patrullaje Vehicular', Tramo: 'TRAMO_GDN_01', Lider: 'U004', Fecha: todayStr(), Estado: 'Programada', KmProg: 116 }
+        ];
+
+        DB.planTrabajo = [
+            { ID: 'PT01', Tramo: 'TRAMO_GDN_01', TipoTrabajo: 'Desmonte Manual', Descripcion: 'Limpieza GDN', UnidadMedida: 'M2', CantidadProgramada: 5000, CantidadEjecutada: 0, Avance: 0, Estado: 'Pendiente', Fase: 'Fase 1' },
+            { ID: 'PT02', Tramo: 'TRAMO_DEN_01', TipoTrabajo: 'Patrullaje Vehicular', Descripcion: 'Recorrido DEN Norte', UnidadMedida: 'Km', CantidadProgramada: 184, CantidadEjecutada: 0, Avance: 0, Estado: 'Pendiente', Fase: 'Fase 2' }
+        ];
+
+        DB.catalogoActividades = [
+            { ID: 'CAT001', Nombre: 'Patrullaje Vehicular', Tipo: 'Operación' },
+            { ID: 'CAT002', Nombre: 'Desmonte Manual', Tipo: 'Mantenimiento' },
+            { ID: 'CAT003', Nombre: 'Señalización', Tipo: 'Mantenimiento' },
+            { ID: 'CAT004', Nombre: 'Renta Maquinaria', Tipo: 'Maquinaria' }
+        ];
+
+        DB.hallazgos = [];
+        localSave();
+        console.log('🌱 Datos semilla REALES cargados en localStorage');
+    }
+
+    function genId(prefix) { return prefix + '-' + Date.now().toString(36).toUpperCase(); }
+
+    // Motor local que simula las funciones del backend
+    const LocalEngine = {
+        login(pin) {
+            const user = DB.usuarios.find(u => String(u.PIN) === String(pin) && u.Activo);
+            if (!user) return { success: false, error: 'PIN incorrecto o usuario inactivo' };
+            return { success: true, usuario: { id: user.ID, nombre: user.Nombre, rol: user.Rol, iniciales: user.Iniciales, puesto: user.Puesto, activoAsignado: user.activoAsignado || 'TODOS' } };
+        },
+        getAllData() { return DB; },
+        crearActividad(p) {
+            const id = genId('ACT');
+            DB.actividades.push({ ID: id, Tipo: p.tipo, Tramo: p.tramoId, Lider: p.liderId, Fecha: p.fecha || todayStr(), Estado: 'Programada', KmProg: p.kmProg || 0 });
+            localSave(); return { success: true, id };
+        },
+        iniciarActividad(p) {
+            const a = DB.actividades.find(x => x.ID === p.id);
+            if (!a) return { success: false, error: 'Actividad no encontrada' };
+            a.Estado = 'En Curso'; a.HoraInicio = new Date().toLocaleTimeString();
+            localSave(); return { success: true };
+        },
+        completarActividad(p) {
+            const a = DB.actividades.find(x => x.ID === p.id);
+            if (!a) return { success: false, error: 'Actividad no encontrada' };
+            a.Estado = 'Completada'; a.HoraFin = new Date().toLocaleTimeString(); a.KmReal = p.kmRealizados || 0; a.Observaciones = p.observaciones || '';
+            localSave(); return { success: true };
+        },
+        guardarAST(p) {
+            const id = genId('AST');
+            DB.ast = DB.ast || [];
+            DB.ast.push({ ID: id, ActividadId: p.actividadId, UserId: p.userId, Rol: p.rol, Peligros: p.peligros, Riesgos: p.riesgos, Controles: p.controles, Fecha: todayStr() });
+            localSave(); return { success: true, id };
+        },
+        guardarHallazgo(p) {
+            const id = genId('HAL');
+            DB.hallazgos.push({ ID: id, Tipo: p.tipo || 'General', Tramo: p.tramo || '', Fecha: todayStr(), Estado: 'Abierto', Descripcion: p.descripcion || '', Reportado: p.userId });
+            localSave(); return { success: true, id };
+        },
+        guardarAsistencia(p) { localSave(); return { success: true }; },
+        guardarObservacion(p) { localSave(); return { success: true }; },
+        subirEvidencia(p) { return { success: true, url: 'local://evidencia/' + Date.now() }; },
+        registrarUsuarioApp(p) {
+            const id = genId('U');
+            DB.usuarios.push({ ID: id, Nombre: p.nombre, PIN: p.pin, Rol: p.rol, Iniciales: (p.nombre || 'XX').split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase(), Activo: true, Puesto: p.puesto || '' });
+            localSave(); return { success: true, id };
+        },
+        registrarAmonestacion(p) {
+            const id = genId('AI');
+            DB.actosInseguros = DB.actosInseguros || [];
+            DB.actosInseguros.push({ ID: id, PersonalId: p.personalId, Tipo: p.tipo, Descripcion: p.desc, Severidad: p.severidad, Fecha: todayStr(), UserId: p.userId });
+            localSave(); return { success: true, id };
+        },
+        crearIncidente(p) {
+            const id = genId('INC');
+            DB.incidentes = DB.incidentes || [];
+            DB.incidentes.push({ ID: id, Tipo: p.tipo, Descripcion: p.descripcion, Fecha: todayStr(), Estado: 'Abierto', Afectados: p.afectados || 0 });
+            localSave(); return { success: true, id };
+        },
+        guardarInspeccionHerramienta(p) {
+            const id = genId('INS');
+            DB.inspecciones = DB.inspecciones || [];
+            DB.inspecciones.push({ ID: id, Tipo: 'Herramienta', Descripcion: p.descripcion, Estado: p.estado, ActividadId: p.actividadId, Fecha: todayStr(), UserId: p.userId });
+            localSave(); return { success: true, id };
+        },
+        actualizarAvancePlan(p) {
+            const item = DB.planTrabajo.find(x => x.ID === p.id);
+            if (!item) return { success: false, error: 'Concepto no encontrado' };
+            item.CantidadEjecutada = Number(p.cantidadEjecutada) || 0;
+            item.Avance = item.CantidadProgramada ? Math.round(item.CantidadEjecutada / item.CantidadProgramada * 100) : 0;
+            if (item.Avance >= 100) item.Estado = 'Completado';
+            localSave(); return { success: true };
+        },
+        generarReportePDF(p) {
+            return { success: false, error: 'Generación de PDF solo disponible en modo GAS (servidor).' };
+        },
+        checkOperability() { return { canOperate: true, blocks: [] }; }
+    };
+
+    function gasCall(funcName, payload, onSuccess, onError) {
+        if (IS_GAS) {
+            google.script.run
+                .withSuccessHandler(function (result) {
+                    if (result && result.success === false) {
+                        toast(result.error || 'Error del servidor', 'error');
+                        if (onError) onError(result);
+                    } else { if (onSuccess) onSuccess(result); }
+                })
+                .withFailureHandler(function (err) {
+                    toast('Error de conexión: ' + err.message, 'error');
+                    if (onError) onError(err);
+                })
+            [funcName](payload);
+        } else {
+            // MODO LOCAL: usar LocalEngine
+            console.log(`📦 LOCAL [${funcName}]`, payload);
+            try {
+                const fn = LocalEngine[funcName];
+                const result = fn ? fn(payload) : { success: true, id: genId('GEN') };
+                if (result && result.success === false) {
+                    toast(result.error || 'Error local', 'error');
+                    if (onError) onError(result);
+                } else {
+                    if (onSuccess) onSuccess(result);
+                }
+            } catch (e) {
+                console.error('LocalEngine error:', e);
+                if (onSuccess) onSuccess({ success: true, id: genId('ERR') });
+            }
+        }
+    }
+
+    // --- NAV ICONS ---
+    const NAV_ICONS = {
+        grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
+        list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3" cy="6" r="1.5" fill="currentColor"/><circle cx="3" cy="12" r="1.5" fill="currentColor"/><circle cx="3" cy="18" r="1.5" fill="currentColor"/></svg>',
+        layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+        alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="0.5" fill="currentColor"/></svg>',
+        shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+        users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>',
+        file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+        edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+        play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
+        stop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>',
+    };
+
+    // --- APP ---
+    const App = {
+        currentUser: null,
+        currentActivo: 'TODOS',
+        currentPage: null,
+
+        init() {
+            this.setupPinInputs();
+            const btnLogin = $('btnLogin');
+            if (btnLogin) btnLogin.onclick = () => this.attemptLogin();
+
+            const btnHam = $('btnHamburger');
+            if (btnHam) btnHam.onclick = () => { $('sidebar').classList.add('open'); $('sidebarOverlay').classList.add('active'); };
+            const overlay = $('sidebarOverlay');
+            if (overlay) overlay.onclick = () => this.closeSidebar();
+
+            const dateLabel = $('topbarDate');
+            if (dateLabel) dateLabel.textContent = new Date().toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+
+            if (!IS_GAS) {
+                // Cargar datos de localStorage o sembrar datos iniciales
+                if (!localLoad()) localSeed();
+                console.log('📱 MODO LOCAL — PINs: 1234 (Admin), 2222 (Supervisor), 3333 (Segurista), 4444 (Líder)');
+            }
+        },
+
+        setupPinInputs() {
+            const pins = document.querySelectorAll('.pin-digit');
+            pins.forEach((input, i) => {
+                input.oninput = () => { if (input.value && i < 3) pins[i + 1].focus(); if (i === 3 && input.value) this.attemptLogin(); };
+                input.onkeydown = (e) => { if (e.key === 'Backspace' && !input.value && i > 0) pins[i - 1].focus(); };
+            });
+        },
+
+        attemptLogin() {
+            const pin = Array.from(document.querySelectorAll('.pin-digit')).map(i => i.value).join('');
+            if (pin.length < 4) return;
+            console.log('Attempting login with PIN:', pin);
+            toast('Verificando PIN...', 'info');
+
+            const btn = $('btnLogin');
+            if (btn) { btn.disabled = true; btn.innerText = 'Verificando...'; }
+
+            gasCall('login', pin, (result) => {
+                console.log('Login result:', result);
+                if (result.success === false) {
+                    if (btn) { btn.disabled = false; btn.innerText = 'Ingresar'; }
+                    $('loginError').textContent = result.error || 'PIN incorrecto';
+                    toast('Error: ' + (result.error || 'PIN incorrecto'), 'error');
+                    document.querySelectorAll('.pin-digit').forEach(i => i.value = '');
+                    document.querySelector('.pin-digit').focus();
+                    return;
+                }
+                this.currentUser = result.usuario;
+                this.currentActivo = this.currentUser.activoAsignado || 'TODOS';
+                this.enterApp();
+            }, (err) => {
+                console.error('Login GAS error:', err);
+                toast('Error de sistema: ' + err.message, 'error');
+                if (btn) { btn.disabled = false; btn.innerText = 'Ingresar'; }
+                $('loginError').textContent = (err && err.error) || 'Error de conexión';
+                document.querySelectorAll('.pin-digit').forEach(i => i.value = '');
+                document.querySelector('.pin-digit').focus();
+            });
+        },
+
+        enterApp() {
+            $('screen-login').classList.add('hidden');
+            $('app-shell').style.display = 'flex';
+            $('userAvatar').textContent = this.currentUser.iniciales;
+            $('userName').textContent = this.currentUser.nombre;
+
+            const ROLE_BADGES = { 'ADMIN': { cls: 'badge badge-green', txt: '🛡 ADMIN' }, 'SUPERVISOR': { cls: 'badge badge-purple', txt: '📋 SUPERVISOR' }, 'SEGURISTA': { cls: 'badge badge-orange', txt: '🔍 SEGURISTA' }, 'LIDER': { cls: 'badge badge-blue', txt: '👷 LÍDER' } };
+            const rb = ROLE_BADGES[this.currentUser.rol] || { cls: 'badge badge-blue', txt: this.currentUser.rol };
+            const roleBadge = $('topbarRoleBadge');
+            if (roleBadge) { roleBadge.style.display = 'inline-flex'; roleBadge.className = rb.cls; roleBadge.textContent = rb.txt; }
+
+            this.refreshData(() => {
+                this.buildNav();
+                this.navigate(this.currentUser.rol === 'LIDER' ? 'mis-actividades' : 'control-desk');
+            });
+        },
+
+        refreshData(callback) {
+            if (!IS_GAS) {
+                localLoad(); // Recargar desde localStorage
+                if (callback) callback();
+                return;
+            }
+            toast('Cargando datos...', 'info');
+            google.script.run.withSuccessHandler(data => {
+                Object.assign(DB, data);
+                toast('Datos actualizados');
+                if (callback) callback();
+            }).getAllData(this.currentActivo);
+        },
+
+        buildNav() {
+            const nav = $('sidebarNav');
+            const level = { 'ADMIN': 4, 'SUPERVISOR': 3, 'SEGURISTA': 2, 'LIDER': 1 }[this.currentUser.rol] || 1;
+            const sections = [
+                {
+                    title: 'Principal', items: [
+                        { id: 'dashboard', icon: 'grid', label: 'Dashboard', min: 2 },
+                        { id: 'control-desk', icon: 'grid', label: 'Control Desk', min: 2 },
+                        { id: 'plan-trabajo', icon: 'grid', label: 'Plan de Trabajo', min: 3 },
+                        { id: 'actividades', icon: 'list', label: 'Actividades', min: 3 },
+                        { id: 'produccion', icon: 'layers', label: 'Producción', min: 3 },
+                    ]
+                },
+                {
+                    title: 'Operación', items: [
+                        { id: 'mis-actividades', icon: 'list', label: 'Mi Jornada', min: 1, max: 1 },
+                        { id: 'iniciar-jornada', icon: 'play', label: 'Iniciar Jornada', min: 1, max: 1 },
+                        { id: 'cierre-jornada', icon: 'stop', label: 'Cierre Jornada', min: 1, max: 1 },
+                        { id: 'ast-lider', icon: 'edit', label: 'AST Digital', min: 1, max: 1 },
+                    ]
+                },
+                {
+                    title: 'Seguridad', items: [
+                        { id: 'inspeccion-herramientas', icon: 'layers', label: 'Inspecciones', min: 2, max: 3 },
+                        { id: 'actos-inseguros', icon: 'alert', label: 'Actos Inseguros', min: 2, max: 3 },
+                        { id: 'accidentes', icon: 'shield', label: 'Accidentes', min: 2, max: 3 },
+                        { id: 'hallazgos', icon: 'alert', label: 'Hallazgos', min: 2 },
+                    ]
+                },
+                {
+                    title: 'Administración', items: [
+                        { id: 'alta-personal', icon: 'users', label: 'Alta Personal', min: 3 },
+                        { id: 'reportes', icon: 'file', label: 'Reportes', min: 3 },
+                    ]
+                },
+                {
+                    title: 'Ayuda', items: [
+                        { id: 'ayuda', icon: 'file', label: 'Guía', min: 1 },
+                    ]
+                },
+            ];
+
+            nav.innerHTML = sections.filter(s => s.items.some(i => level >= i.min)).map(s => `
+                <div class="nav-section"><div class="nav-section-title">${s.title}</div>
+                ${s.items.filter(i => level >= i.min && (!i.max || level <= i.max)).map(i => `
+                    <div class="nav-item ${this.currentPage === i.id ? 'active' : ''}" onclick="App.navigate('${i.id}')">
+                        ${NAV_ICONS[i.icon]} <span>${i.label}</span>
+                    </div>
+                `).join('')}</div>
+            `).join('');
+        },
+
+        navigate(page) {
+            this.currentPage = page;
+            $('topbarTitle').textContent = page.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+            this.buildNav();
+            if (Pages[page]) Pages[page]();
+            else html('pageContent', `<div class="empty-state">Página "${page}" en construcción</div>`);
+            if (window.innerWidth < 1024) this.closeSidebar();
+        },
+
+        closeSidebar() { $('sidebar').classList.remove('open'); $('sidebarOverlay').classList.remove('active'); },
+        logout() { location.reload(); }
+    };
+
+    const Pages = {};
+</script>
+    <script>
+    /* ================================================================
+       PagesPrincipal.html — Dashboard, Control Desk, Producción, Personal, Reportes
+       ================================================================ */
+    Object.assign(Pages, {
+        'control-desk'() {
+            const totalActs = DB.actividades.length;
+            const enCurso = DB.actividades.filter(a => (a.Estado || a.estado) === 'En Curso').length;
+            const completadas = DB.actividades.filter(a => (a.Estado || a.estado) === 'Completada').length;
+            const hallAbiertas = DB.hallazgos.filter(h => (h.Estado || h.estado) === 'Abierto').length;
+
+            html('pageContent', `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Actividades</span>
+                        <span class="stat-value">${totalActs}</span>
+                    </div>
+                    <div class="stat-card" style="border-left-color:var(--accent-success)">
+                        <span class="stat-label">En Curso</span>
+                        <span class="stat-value" style="color:var(--accent-success)">${enCurso}</span>
+                    </div>
+                    <div class="stat-card" style="border-left-color:var(--accent-teal)">
+                        <span class="stat-label">Completadas</span>
+                        <span class="stat-value" style="color:var(--accent-teal)">${completadas}</span>
+                    </div>
+                    <div class="stat-card" style="border-left-color:var(--accent-orange)">
+                        <span class="stat-label">Hallazgos Abiertos</span>
+                        <span class="stat-value" style="color:var(--accent-orange)">${hallAbiertas}</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><span class="card-title">Actividades Recientes</span></div>
+                    ${DB.actividades.length ? `
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead><tr><th>ID</th><th>Tipo</th><th>Tramo</th><th>Líder</th><th>Estado</th></tr></thead>
+                            <tbody>
+                                ${DB.actividades.slice(-10).reverse().map(a => `
+                                    <tr>
+                                        <td>${a.ID || a.id || ''}</td>
+                                        <td>${a.Tipo || a.tipo || ''}</td>
+                                        <td>${getTramoName(a.Tramo || a.tramo)}</td>
+                                        <td>${getLiderName(a.Lider || a.lider)}</td>
+                                        <td><span class="badge ${(a.Estado || a.estado) === 'Completada' ? 'badge-green' : (a.Estado || a.estado) === 'En Curso' ? 'badge-blue' : 'badge-orange'}">${a.Estado || a.estado || ''}</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    ` : '<p class="text-muted p-2">No hay actividades registradas.</p>'}
+                </div>
+            `);
+        },
+
+        'plan-trabajo'() {
+            // Datos semilla si está vacío
+            if (!DB.planTrabajo || DB.planTrabajo.length === 0) {
+                // Fallback: This will show empty state in template
+            }
+
+            html('pageContent', `
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <span class="card-title">Plan de Trabajo (Licitación)</span>
+                            <p style="color:var(--text-muted); font-size:0.8rem">F-GC-OP-01 · Periodo 2024</p>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="toast('Importando desde CSV/Excel...')">↑ Cargar Plan</button>
+                    </div>
+                    ${(DB.planTrabajo || []).length ? `
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead><tr><th>Concepto</th><th>Unidad</th><th>Meta</th><th>Ejecutado</th><th>Avance</th><th>Acciones</th></tr></thead>
+                            <tbody>
+                                ${(DB.planTrabajo || []).map(p => {
+                const av = Number(p.Avance) || 0;
+                const clr = av >= 100 ? 'var(--accent-success)' : av > 50 ? 'var(--accent-primary)' : 'var(--accent-warning)';
+                return `
+                                    <tr>
+                                        <td><strong>${p.TipoTrabajo}</strong></td>
+                                        <td>${p.UnidadMedida}</td>
+                                        <td>${p.CantidadProgramada}</td>
+                                        <td>${p.CantidadEjecutada}</td>
+                                        <td>
+                                            <div style="width:100%; height:6px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden">
+                                                <div style="width:${av}%; height:100%; background:${clr}"></div>
+                                            </div>
+                                            <small style="color:${clr}">${av}%</small>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-primary btn-sm" onclick="Pages.abrirModalAsignar('${p.ID}', '${p.TipoTrabajo}')">Asignar</button>
+                                        </td>
+                                    </tr>`;
+            }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    ` : '<p class="text-muted p-2">No hay plan de trabajo cargado.</p>'}
+                </div>
+            `);
+        },
+
+        abrirModalAsignar(planId, tipo) {
+            const tramos = DB.tramos && DB.tramos.length ? DB.tramos : [];
+            const lideres = DB.usuarios.filter(u => u.Rol === 'LIDER' || u.Rol === 'ADMIN');
+
+            openModal(`Asignar: ${tipo}`, `
+                <div class="form-group"><label class="form-label">Tramo de Operación</label>
+                    <select class="form-select" id="asTramo">${tramos.map(t => `<option value="${t.ID}">${t.Nombre || t.nombre}</option>`).join('')}</select>
+                </div>
+                <div class="form-group"><label class="form-label">Líder Responsable</label>
+                    <select class="form-select" id="asLider">${lideres.map(l => `<option value="${l.ID}">${l.Nombre}</option>`).join('')}</select>
+                </div>
+                <div class="form-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:16px">
+                    <div class="form-group"><label class="form-label">Fecha Programada</label><input type="date" class="form-input" id="asFecha" value="${new Date().toISOString().split('T')[0]}"></div>
+                    <div class="form-group"><label class="form-label">Meta (Km/Pza)</label><input type="number" class="form-input" id="asMeta" value="10"></div>
+                </div>
+            `, `<button class="btn btn-primary btn-block" onclick="Pages.guardarAsignacion('${planId}', '${tipo}')">CONFIRMAR ASIGNACIÓN</button>`);
+        },
+
+        guardarAsignacion(planId, tipo) {
+            const datos = {
+                planId: planId,
+                tipo: tipo,
+                tramoId: $('asTramo').value,
+                liderId: $('asLider').value,
+                fecha: $('asFecha').value,
+                kmProg: $('asMeta').value,
+                adminId: App.currentUser.id
+            };
+
+            toast('Asignando actividad...', 'info');
+            gasCall('crearActividad', datos, (res) => {
+                if (res.success) {
+                    toast('¡Actividad Asignada con Folio ' + (res.id || 'GC-OP-001') + '!', 'success');
+                    closeModal();
+                    App.refreshData();
+                } else {
+                    toast('Error: ' + res.error, 'error');
+                }
+            });
+        },
+
+        'dashboard'() {
+            const kmProg = (DB.planTrabajo || []).reduce((s, i) => s + (Number(i.CantidadProgramada) || 0), 0);
+            const kmEjec = (DB.planTrabajo || []).reduce((s, i) => s + (Number(i.CantidadEjecutada) || 0), 0);
+            const pct = kmProg ? Math.round(kmEjec / kmProg * 100) : 0;
+            const hallAbiertas = DB.hallazgos.filter(h => (h.Estado || h.estado) === 'Abierto').length;
+            const swActivos = (DB.stopWork || []).filter(s => s.Estado === 'Activo').length;
+
+            html('pageContent', `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Avance General Contrato</span>
+                        <span class="stat-value" style="color:var(--accent-primary)">${pct}%</span>
+                        <div style="width:100%; height:6px; background:rgba(255,255,255,0.05); border-radius:10px; overflow:hidden; margin-top:8px;">
+                            <div style="width:${pct}%; height:100%; background:var(--accent-primary); box-shadow: 0 0 8px rgba(56,189,248,0.4); transition: width 0.5s;"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Km Ejecutados</span>
+                        <span class="stat-value">${kmEjec} <small style="font-size:0.7rem">/ ${kmProg}</small></span>
+                    </div>
+                    <div class="stat-card" style="border-left-color:var(--accent-danger)">
+                        <span class="stat-label">Hallazgos Abiertos</span>
+                        <span class="stat-value" style="color:var(--accent-danger)">${hallAbiertas}</span>
+                    </div>
+                    <div class="stat-card" style="border-left-color:var(--accent-warning)">
+                        <span class="stat-label">Stop Work Activos</span>
+                        <span class="stat-value" style="color:var(--accent-warning)">${swActivos}</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><span class="card-title">Plan de Trabajo — Resumen</span></div>
+                    ${(DB.planTrabajo || []).length ? `
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead><tr><th>Concepto</th><th>U.M.</th><th>Prog</th><th>Ejec</th><th>Avance</th><th>Estado</th></tr></thead>
+                            <tbody>
+                                ${(DB.planTrabajo || []).map(p => {
+                const av = Number(p.Avance) || 0;
+                const clr = av >= 100 ? 'var(--accent-success)' : av > 50 ? 'var(--accent-primary)' : 'var(--accent-warning)';
+                return `<tr>
+                                        <td><strong>${p.TipoTrabajo || p.Descripcion || ''}</strong></td>
+                                        <td>${p.UnidadMedida || 'km'}</td>
+                                        <td>${p.CantidadProgramada}</td>
+                                        <td>${p.CantidadEjecutada}</td>
+                                        <td><span style="color:${clr}; font-weight:700;">${av}%</span></td>
+                                        <td><span class="badge ${p.Estado === 'Completado' ? 'badge-green' : 'badge-blue'}">${p.Estado || 'Pendiente'}</span></td>
+                                    </tr>`;
+            }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    ` : '<p class="text-muted p-2">No hay plan de trabajo cargado.</p>'}
+                </div>
+            `);
+        },
+
+        'produccion'() {
+            const items = DB.planTrabajo || [];
+            html('pageContent', `
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+                        <h2>📊 Plan de Producción</h2>
+                        <span class="badge badge-blue">${items.length} Conceptos</span>
+                    </div>
+                    <div style="display:grid; gap:16px;">
+                        ${items.map(item => {
+                const pct = Number(item.Avance) || 0;
+                const color = pct >= 100 ? 'var(--accent-success)' : pct > 50 ? 'var(--accent-primary)' : 'var(--accent-warning)';
+                return `
+                            <div style="background:rgba(15,23,42,0.4); padding:20px; border-radius:15px; border:1px solid var(--border-color);">
+                                <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                                    <div>
+                                        <h4 style="color:#fff;">${item.TipoTrabajo}</h4>
+                                        <small style="color:var(--text-muted);">${item.Descripcion || ''}</small>
+                                    </div>
+                                    <div style="text-align:right;">
+                                        <span style="font-size:1.2rem; font-weight:800; color:${color};">${pct}%</span>
+                                        <div style="font-size:0.65rem; color:var(--text-muted);">AVANCE REAL</div>
+                                    </div>
+                                </div>
+                                <div style="width:100%; height:8px; background:rgba(255,255,255,0.05); border-radius:10px; overflow:hidden; margin:12px 0;">
+                                    <div style="width:${pct}%; height:100%; background:${color}; box-shadow: 0 0 10px ${color}; transition: width 0.5s;"></div>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+                                    <span>Prog: <b>${item.CantidadProgramada} ${item.UnidadMedida}</b></span>
+                                    <span>Ejec: <b>${item.CantidadEjecutada} ${item.UnidadMedida}</b></span>
+                                    <button onclick="Pages.modalAvance('${item.ID}', '${item.TipoTrabajo}', ${item.CantidadEjecutada})"
+                                            style="background:transparent; border:1px solid var(--accent-primary); color:var(--accent-primary); padding:4px 12px; border-radius:6px; cursor:pointer; font-size:0.78rem;">
+                                        ✏️ Actualizar
+                                    </button>
+                                </div>
+                            </div>
+                            `;
+            }).join('') || '<p class="text-muted text-center">No hay plan de trabajo cargado.</p>'}
+                    </div>
+                </div>
+            `);
+        },
+
+        modalAvance(id, nombre, actual) {
+            const nuevaCant = prompt(`Actualizar ejecución para: ${nombre}\nCantidad actual: ${actual}`, actual);
+            if (nuevaCant !== null && nuevaCant !== "") {
+                gasCall('actualizarAvancePlan', { id, cantidadEjecutada: nuevaCant, userId: App.currentUser.id }, (res) => {
+                    if (res.success) { toast("✅ Producción actualizada"); App.refreshData(() => App.navigate('produccion')); }
+                    else toast("❌ Error: " + res.error, "error");
+                });
+            }
+        },
+
+        'actividades'() {
+            const acts = DB.actividades || [];
+            html('pageContent', `
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                        <h2>📝 Listado de Actividades</h2>
+                        <button class="btn btn-primary" onclick="Pages.formActividad()">+ Nueva</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead><tr><th>ID</th><th>Tipo</th><th>Tramo</th><th>Fecha</th><th>Estado</th></tr></thead>
+                            <tbody>
+                                ${acts.slice().reverse().map(a => `
+                                    <tr>
+                                        <td>${a.ID || ''}</td>
+                                        <td>${a.Tipo || ''}</td>
+                                        <td>${getTramoName(a.Tramo)}</td>
+                                        <td>${a.Fecha || ''}</td>
+                                        <td><span class="badge ${(a.Estado) === 'Completada' ? 'badge-green' : (a.Estado) === 'En Curso' ? 'badge-blue' : 'badge-orange'}">${a.Estado || ''}</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `);
+        },
+
+        formActividad() {
+            openModal('Nueva Actividad', `
+                <div class="form-group"><label class="form-label">Tramo *</label>
+                    <select class="form-select" id="fa-tramo">${DB.tramos.map(t => `<option value="${t.ID}">${t.Nombre || t.nombre}</option>`).join('')}</select>
+                </div>
+                <div class="form-group"><label class="form-label">Tipo *</label>
+                    <select class="form-select" id="fa-tipo">
+                        <option>Patrullaje</option><option>Chaponeo</option><option>Señalización</option><option>Bacheo</option><option>Mantenimiento General</option>
+                    </select>
+                </div>
+                <div class="form-group"><label class="form-label">Líder *</label>
+                    <select class="form-select" id="fa-lider">${DB.usuarios.filter(u => u.Rol === 'LIDER' || u.Rol === 'ADMIN').map(u => `<option value="${u.ID}">${u.Nombre}</option>`).join('')}</select>
+                </div>
+                <div class="form-group"><label class="form-label">Fecha</label><input type="date" class="form-input" id="fa-fecha" value="${todayStr()}"></div>
+                <div class="form-group"><label class="form-label">Km Programados</label><input type="number" class="form-input" id="fa-km" value="0"></div>
+            `, `<button class="btn btn-primary" onclick="Pages.submitActividad()">Crear Actividad</button>`);
+        },
+
+        submitActividad() {
+            gasCall('crearActividad', {
+                adminId: App.currentUser.id,
+                tramoId: $('fa-tramo').value,
+                tipo: $('fa-tipo').value,
+                liderId: $('fa-lider').value,
+                fecha: $('fa-fecha').value,
+                kmProg: $('fa-km').value
+            }, (res) => {
+                if (res.success) { toast('Actividad creada: ' + res.id); closeModal(); App.refreshData(() => App.navigate('actividades')); }
+            });
+        },
+
+        'alta-personal'() {
+            html('pageContent', `
+                <div class="card" style="max-width:600px; margin:0 auto;">
+                    <h2 style="margin-bottom:20px; text-align:center;">👤 Registro de Personal</h2>
+                    <div class="form-group">
+                        <label class="form-label">Nombre Completo *</label>
+                        <input type="text" id="reg-nombre" placeholder="Nombre completo" class="form-input">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">PIN de Acceso *</label>
+                            <input type="password" id="reg-pin" maxlength="4" placeholder="Ej: 1234" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Rol *</label>
+                            <select id="reg-rol" class="form-select">
+                                <option value="LIDER">Líder de Cuadrilla</option>
+                                <option value="SEGURISTA">Segurista</option>
+                                <option value="SUPERVISOR">Supervisor</option>
+                                <option value="ADMIN">Administrador</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Zona / Activo</label>
+                        <input type="text" id="reg-activo" placeholder="Ej: Zona Sur..." class="form-input">
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="Pages.submitAlta()">🚀 Registrar Colaborador</button>
+                </div>
+            `);
+        },
+
+        submitAlta() {
+            const payload = { nombre: $('reg-nombre').value, pin: $('reg-pin').value, rol: $('reg-rol').value, activo: $('reg-activo').value, adminId: App.currentUser.id };
+            if (!payload.nombre || !payload.pin) return toast("Nombre y PIN son obligatorios", "error");
+            gasCall('registrarUsuarioApp', payload, (res) => {
+                if (res.success) { toast("✅ Usuario registrado"); App.refreshData(() => App.navigate('control-desk')); }
+            });
+        },
+
+        'hallazgos'() {
+            const halls = DB.hallazgos || [];
+            html('pageContent', `
+                <div class="card">
+                    <div class="card-header"><span class="card-title">🔍 Hallazgos</span></div>
+                    ${halls.length ? `
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead><tr><th>ID</th><th>Tipo</th><th>Tramo</th><th>Fecha</th><th>Estado</th></tr></thead>
+                            <tbody>
+                                ${halls.slice().reverse().map(h => `
+                                    <tr>
+                                        <td>${h.ID || ''}</td>
+                                        <td>${h.Tipo || ''}</td>
+                                        <td>${getTramoName(h.Tramo)}</td>
+                                        <td>${h.Fecha || ''}</td>
+                                        <td><span class="badge ${h.Estado === 'Abierto' ? 'badge-red' : 'badge-green'}">${h.Estado}</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    ` : '<p class="text-muted p-2">No hay hallazgos registrados.</p>'}
+                </div>
+            `);
+        },
+
+        'reportes'() {
+            html('pageContent', `
+                <div class="card">
+                    <h2>📄 Centro de Reportes</h2>
+                    <p class="text-muted mb-2">Seleccione el reporte a generar</p>
+                    <div class="stats-grid" style="grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));">
+                        <div class="stat-card" style="cursor:pointer" onclick="Pages.runPDF('avance')">
+                            <span class="stat-label">CONTRACTUAL</span><span class="stat-value" style="font-size:1rem">Reporte Mensual</span>
+                        </div>
+                        <div class="stat-card" style="cursor:pointer" onclick="Pages.runPDF('sasisopa')">
+                            <span class="stat-label">SGO</span><span class="stat-value" style="font-size:1rem">Dossier SASISOPA</span>
+                        </div>
+                        <div class="stat-card" style="cursor:pointer" onclick="Pages.runPDF('nom')">
+                            <span class="stat-label">CUMPLIMIENTO</span><span class="stat-value" style="font-size:1rem">Matriz NOM</span>
+                        </div>
+                    </div>
+                </div>
+            `);
+        },
+
+        runPDF(tipo) {
+            toast('Generando PDF...');
+            gasCall('generarReportePDF', { tipo }, (res) => {
+                if (res.success && res.url) { toast('Reporte generado', 'success'); window.open(res.url, '_blank'); }
+            });
+        },
+
+        'ayuda'() {
+            html('pageContent', `
+                <div class="card">
+                    <div class="card-title">📖 Guía del Sistema DmV Control v3.0</div>
+                    <p class="text-muted mt-1">Use el menú lateral para navegar entre los módulos. El sistema está diseñado para operar tanto en línea como en modo local.</p>
+                    <div class="alert-strip alert-blue mt-2"><strong>Tip:</strong> Si opera en modo local, los datos serán temporales.</div>
+                </div>
+            `);
+        }
+    });
+</script>
+    <script>
+    /* ================================================================
+       PagesOperacion.html — Mis Actividades, Inicio/Cierre Jornada, AST Digital
+       Basado en: index_FINAL.txt (líneas 381-624)
+       ================================================================ */
+    Object.assign(Pages, {
+        'mis-actividades'() {
+            const acts = DB.actividades.filter(a =>
+                (a.lider === App.currentUser.id || a.Lider === App.currentUser.id)
+            );
+            html('pageContent', `
+                <div class="card">
+                    <div class="card-header"><span class="card-title">🗂 Mis Actividades</span></div>
+                    ${acts.length ? `
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead><tr><th>Tipo</th><th>Tramo</th><th>Fecha</th><th>Estado</th></tr></thead>
+                            <tbody>
+                                ${acts.map(a => {
+                const est = a.Estado || a.estado || '';
+                const bg = est === 'Completada' ? 'badge-green' : est === 'En Curso' ? 'badge-blue' : 'badge-orange';
+                return `<tr>
+                                        <td>${a.Tipo || a.tipo || ''}</td>
+                                        <td>${getTramoName(a.Tramo || a.tramo)}</td>
+                                        <td>${a.Fecha || a.fecha || ''}</td>
+                                        <td><span class="badge ${bg}">${est}</span></td>
+                                    </tr>`;
+            }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    ` : '<p class="text-muted p-2">No tienes actividades asignadas hoy.</p>'}
+                </div>
+            `);
+        },
+
+        'iniciar-jornada'() {
+            const acts = DB.actividades.filter(a =>
+                (a.lider === App.currentUser.id || a.Lider === App.currentUser.id) &&
+                ((a.estado || a.Estado) === 'Programada' || (a.estado || a.Estado) === 'AST aprobado')
+            );
+            if (!acts.length) {
+                html('pageContent', `<div class="card"><div class="card-title">Iniciar Jornada</div><div class="alert-strip alert-orange">No hay actividades programadas para hoy.</div></div>`);
+                return;
+            }
+            html('pageContent', `
+                <div class="card">
+                    <div class="card-header"><span class="card-title">🏁 Iniciar Jornada</span></div>
+                    <div class="form-group">
+                        <label class="form-label">Actividad a iniciar *</label>
+                        <select class="form-select" id="ijActividad">
+                            <option value="">Seleccione actividad...</option>
+                            ${acts.map(a => `<option value="${a.ID || a.id}">${(a.Tipo || a.tipo)} - ${getTramoName(a.Tramo || a.tramo)} (${a.Estado || a.estado})</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">¿Segurista presente? *</label>
+                        <select class="form-select" id="ijSegurista">
+                            <option value="true">Sí</option><option value="false">No</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Personal presente</label>
+                        <div id="ijPersonalList" style="max-height:150px; overflow-y:auto; border:1px solid var(--border-color); border-radius:var(--radius-sm);">
+                            ${(DB.personalCampo || []).map(p => `
+                                <label style="display:flex; align-items:center; gap:8px; padding:8px 12px; border-bottom:1px solid var(--border-color);">
+                                    <input type="checkbox" class="ij-check-pers" value="${p.ID}">
+                                    ${p.Nombre || p.nombre} — ${p.Puesto || p.puesto || 'Sin puesto'}
+                                </label>
+                            `).join('') || '<p class="text-muted p-1">No hay personal registrado.</p>'}
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Evidencia inicial (Foto del área)</label>
+                        <input type="file" class="form-input" id="ijEvidencia" accept="image/*" capture="environment">
+                        <div id="ijPreview" class="mt-1"></div>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="Pages.submitInicioJornada()">▶ Iniciar Actividad</button>
+                </div>
+            `);
+            $('ijEvidencia').addEventListener('change', function () {
+                if (this.files && this.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => { $('ijPreview').innerHTML = `<img src="${e.target.result}" style="width:80px; height:80px; object-fit:cover; border-radius:6px;">`; };
+                    reader.readAsDataURL(this.files[0]);
+                }
+            });
+        },
+
+        submitInicioJornada() {
+            const actId = $('ijActividad').value;
+            if (!actId) return toast('Seleccione una actividad', 'error');
+            const haySegurista = $('ijSegurista').value === 'true';
+            const asistentes = Array.from(document.querySelectorAll('.ij-check-pers:checked')).map(c => c.value);
+            const fileInput = $('ijEvidencia');
+
+            const doStart = () => {
+                gasCall('iniciarActividad', { id: actId, userId: App.currentUser.id }, (res) => {
+                    if (res.success) { toast('Jornada iniciada correctamente'); App.refreshData(() => App.navigate('mis-actividades')); }
+                    else toast(res.error || 'Error al iniciar', 'error');
+                });
+            };
+
+            gasCall('guardarAsistencia', { actividadId: actId, userId: App.currentUser.id, haySegurista, asistentes }, () => {
+                if (fileInput.files.length > 0) {
+                    const reader = new FileReader();
+                    reader.onload = (evt) => {
+                        gasCall('subirEvidencia', { tipo: 'InicioJornada', entidadId: actId, foto: evt.target.result, userId: App.currentUser.id }, () => doStart());
+                    };
+                    reader.readAsDataURL(fileInput.files[0]);
+                } else { doStart(); }
+            });
+        },
+
+        'cierre-jornada'() {
+            const acts = DB.actividades.filter(a =>
+                ((a.lider === App.currentUser.id || a.Lider === App.currentUser.id) || App.currentUser.rol === 'SEGURISTA') &&
+                (a.estado === 'En Curso' || a.Estado === 'En Curso')
+            );
+            if (!acts.length) {
+                html('pageContent', `<div class="card"><div class="card-title">Cierre de Jornada</div><div class="alert-strip alert-orange">No hay actividades en curso.</div></div>`);
+                return;
+            }
+            const isSegurista = App.currentUser.rol === 'SEGURISTA';
+            html('pageContent', `
+                <div class="card">
+                    <div class="card-header"><span class="card-title">🏁 Cierre de Jornada ${isSegurista ? '(Segurista)' : ''}</span></div>
+                    ${!isSegurista ? `
+                    <div class="form-group">
+                        <label class="form-label">Actividad a cerrar *</label>
+                        <select class="form-select" id="cjActividad">
+                            <option value="">Seleccione...</option>
+                            ${acts.map(a => `<option value="${a.ID || a.id}">${(a.Tipo || a.tipo)} - ${getTramoName(a.Tramo || a.tramo)}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Km Finales Alcanzados</label>
+                        <input type="number" class="form-input" id="cjKm" placeholder="Km final">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Evidencia Final</label>
+                        <input type="file" class="form-input" id="cjEvidencia" accept="image/*" capture="environment">
+                    </div>
+                    ` : ''}
+                    <div class="form-group">
+                        <label class="form-label">${isSegurista ? 'Observaciones Finales del Segurista' : 'Observaciones / Comentarios'}</label>
+                        <textarea class="form-textarea" id="cjObs" placeholder="${isSegurista ? 'Condiciones inseguras, conclusiones de seguridad...' : 'Comentarios finales de la jornada'}"></textarea>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="Pages.submitCierreJornada()">✓ Finalizar</button>
+                </div>
+            `);
+        },
+
+        submitCierreJornada() {
+            const isSegurista = App.currentUser.rol === 'SEGURISTA';
+            if (!isSegurista) {
+                const actId = $('cjActividad').value;
+                if (!actId) return toast('Seleccione actividad', 'error');
+                const kmReal = Number($('cjKm').value) || 0;
+                const obs = $('cjObs').value;
+
+                if (obs) gasCall('guardarObservacion', { actividadId: actId, observacion: obs, tipo: 'Lider', userId: App.currentUser.id }, () => { });
+
+                const fileInput = $('cjEvidencia');
+                const doComplete = () => {
+                    gasCall('completarActividad', { id: actId, userId: App.currentUser.id, observaciones: obs, kmRealizados: kmReal }, (res) => {
+                        if (res.success) { toast('Jornada cerrada y actividad completada'); App.refreshData(() => App.navigate('mis-actividades')); }
+                        else toast(res.error || 'Error al cerrar', 'error');
+                    });
+                };
+
+                if (fileInput.files.length > 0) {
+                    const reader = new FileReader();
+                    reader.onload = (evt) => {
+                        gasCall('subirEvidencia', { tipo: 'CierreJornada', entidadId: actId, foto: evt.target.result, userId: App.currentUser.id }, () => doComplete());
+                    };
+                    reader.readAsDataURL(fileInput.files[0]);
+                } else { doComplete(); }
+            } else {
+                const obs = $('cjObs').value;
+                if (obs) toast('Observaciones guardadas');
+                App.navigate('mis-actividades');
+            }
+        },
+
+        'ast-lider'() {
+            const misActs = DB.actividades.filter(a =>
+                (a.lider === App.currentUser.id || a.Lider === App.currentUser.id) &&
+                ((a.estado || a.Estado) === 'Programada' || (a.estado || a.Estado) === 'En Curso')
+            );
+            html('pageContent', `
+                <div class="card">
+                    <div class="card-header"><span class="card-title">📋 AST Digital (Análisis de Seguridad en el Trabajo)</span></div>
+                    <div class="form-group"><label class="form-label">Actividad *</label>
+                        <select class="form-select" id="fAstAct">
+                            <option value="">Seleccione...</option>
+                            ${misActs.map(a => `<option value="${a.ID || a.id}">${(a.Tipo || a.tipo)} — ${getTramoName(a.Tramo || a.tramo)}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="form-group"><label class="form-label">Peligros Identificados</label>
+                        <textarea class="form-textarea" id="fAstPeligros" placeholder="Liste los peligros observados..."></textarea>
+                    </div>
+                    <div class="form-group"><label class="form-label">Riesgos Asociados</label>
+                        <textarea class="form-textarea" id="fAstRiesgos" placeholder="Riesgos relacionados..."></textarea>
+                    </div>
+                    <div class="form-group"><label class="form-label">Medidas de Control</label>
+                        <textarea class="form-textarea" id="fAstControles" placeholder="Medidas de prevención y control..."></textarea>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="Pages.saveAST()">✓ Firmar AST</button>
+                </div>
+            `);
+        },
+
+        saveAST() {
+            const id = $('fAstAct').value;
+            if (!id) return toast('Seleccione actividad', 'error');
+            gasCall('guardarAST', {
+                actividadId: id,
+                userId: App.currentUser.id,
+                rol: App.currentUser.rol,
+                peligros: $('fAstPeligros').value,
+                riesgos: $('fAstRiesgos').value,
+                controles: $('fAstControles').value
+            }, (res) => {
+                if (res.success) { toast('AST firmado correctamente'); App.refreshData(() => App.navigate('mis-actividades')); }
+            });
+        }
+    });
+</script>
+    <script>
+    /* ================================================================
+       PagesSeguridad.html — Control de Riesgos y Cumplimiento v3.0
+       Incluye: AST Multifactorial, Inspecciones, Salud, Simulacros
+       ================================================================ */
+    Object.assign(Pages, {
+
+        // ====================================================================================
+        // 1. AST MULTIFACTORIAL (Tender Requirement: Detailed Risk Analysis per Phase)
+        // ====================================================================================
+        'ast-lider'() {
+            // Filtrar actividades asignadas al usuario O visibles para Segurista
+            const acts = DB.actividades.filter(a =>
+                (a.lider === App.currentUser.id || App.currentUser.rol === 'SEGURISTA' || App.currentUser.rol === 'SUPERVISOR') &&
+                (a.estado === 'Programada' || a.estado === 'En Curso' || !a.estado) // !a.estado fallback
+            );
+
+            html('pageContent', `
+                <div class="card">
+                    <div class="card-header"><span class="card-title">🛡️ AST Multifactorial (Digital)</span></div>
+                    <div class="alert-strip text-blue">
+                        <strong>Normativa:</strong> Identifique peligros y medidas de control para cada fase.
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Seleccione Actividad Programada *</label>
+                        <select class="form-select" id="astActividad">
+                            <option value="">-- Seleccionar --</option>
+                            ${acts.map(a => `<option value="${a.ID}">${a.ID} | ${a.Tipo} — ${getTramoName(a.Tramo)}</option>`).join('')}
+                        </select>
+                    </div>
+
+                    <div id="astMatrixContainer">
+                        <!-- Matriz dinámica de peligros -->
+                        <div class="ast-row" id="astRow1">
+                            <h4 style="margin:10px 0; border-bottom:1px solid #eee; font-size:14px; color:#002f6c;">Fase 1: Preparación del Sitio</h4>
+                            <div class="form-group"><input type="text" class="form-input" placeholder="Peligro (Ej. Fauna nociva, terreno irregular)" id="plg1"></div>
+                            <div class="form-row">
+                                <select class="form-select" id="rsg1"><option value="Bajo">Riesgo Bajo</option><option value="Medio">Riesgo Medio</option><option value="Alto">Riesgo Alto</option></select>
+                                <input type="text" class="form-input" placeholder="Control (Ej. Uso de polainas, bastón)" id="ctl1">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-secondary btn-sm" onclick="Pages.addASTRow()" style="margin-bottom:20px; width:100%">+ Agregar Fase / Peligro</button>
+
+                    <div class="form-group">
+                        <label class="form-label">Firmas de la Cuadrilla (Charla de 5 min)</label>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; background:#f9f9f9; padding:10px; border-radius:8px">
+                             ${(DB.personalCampo || []).map(p => `
+                                <label class="badge badge-gray" style="cursor:pointer; display:flex; align-items:center; gap:5px">
+                                    <input type="checkbox" class="ast-firma" value="${p.ID}"> ${p.Nombre || p.nombre}
+                                </label>`).join('')}
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-block" onclick="Pages.submitASTMulti()">✓ Validar y Firmar AST Digital</button>
+                    <div style="margin-top:20px; text-align:center">
+                        <small class="text-muted">La firma digital certifica la comprensión de riesgos (NOM-031-STPS).</small>
+                    </div>
+                </div>
+            `);
+        },
+
+        astRowCount: 1,
+        addASTRow() {
+            this.astRowCount++;
+            const div = document.createElement('div');
+            div.className = 'ast-row';
+            div.id = 'astRow' + this.astRowCount;
+            div.style.marginTop = '15px';
+            div.style.paddingTop = '15px';
+            div.style.borderTop = '1px dashed #ddd';
+            div.innerHTML = `
+                <h4 style="margin:10px 0; font-size:14px; color:#002f6c;">Fase ${this.astRowCount}: Ejecución</h4>
+                <div class="form-group"><input type="text" class="form-input" placeholder="Peligro Adicional" id="plg${this.astRowCount}"></div>
+                <div class="form-row">
+                    <select class="form-select" id="rsg${this.astRowCount}"><option value="Bajo">Riesgo Bajo</option><option value="Medio">Riesgo Medio</option><option value="Alto">Riesgo Alto</option></select>
+                    <input type="text" class="form-input" placeholder="Medida de Control" id="ctl${this.astRowCount}">
+                </div>
+            `;
+            document.getElementById('astMatrixContainer').appendChild(div);
+        },
+
+        submitASTMulti() {
+            const actId = $('astActividad').value;
+            if (!actId) return toast('Seleccione una actividad', 'error');
+
+            // Recolectar matriz
+            const peligros = [], riesgos = [], controles = [];
+            for (let i = 1; i <= this.astRowCount; i++) {
+                const p = $('plg' + i)?.value;
+                if (p) {
+                    peligros.push(p);
+                    riesgos.push($('rsg' + i).value);
+                    controles.push($('ctl' + i).value);
+                }
+            }
+
+            if (peligros.length === 0) return toast('Registre al menos un peligro y control', 'error');
+
+            const firmas = Array.from(document.querySelectorAll('.ast-firma:checked')).map(c => c.value);
+
+            const payload = {
+                actividadId: actId,
+                userId: App.currentUser.id,
+                peligros: peligros,
+                riesgos: riesgos,
+                controles: controles,
+                firmas: firmas,
+                geoLat: '',
+                geoLng: ''
+            };
+
+            // Geolocalización
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(pos => {
+                    payload.geoLat = pos.coords.latitude;
+                    payload.geoLng = pos.coords.longitude;
+                    this._sendAST(payload);
+                }, () => this._sendAST(payload));
+            } else {
+                this._sendAST(payload);
+            }
+        },
+
+        _sendAST(payload) {
+            if (!IS_GAS) {
+                toast('AST Multifactorial Guardado (Demo)');
+                App.navigate('dashboard');
+                return;
+            }
+
+            gasCall('saveASTMultifactorial', payload, (res) => {
+                if (res.success) {
+                    toast('AST Firmado y Aprobado. Folio: ' + res.id, 'success');
+                    // Opcional: ofrecer generar PDF inmediatamente
+                    if (confirm('¿Desea descargar el PDF del AST ahora?')) {
+                        Pages.generarPDF(res.id, 'AST');
+                    }
+                    App.refreshData(() => App.navigate('dashboard'));
+                } else {
+                    toast(res.error || 'Error al guardar AST', 'error');
+                }
+            });
+        },
+
+        // ====================================================================================
+        // 2. INSPECCION DE HERRAMIENTAS
+        // ====================================================================================
+        'inspeccion-herramientas'() {
+            html('pageContent', `
+                <div class="card">
+                    <div class="card-header"><span class="card-title">🔧 Inspección de Herramientas</span></div>
+                    <div class="form-group">
+                        <label class="form-label">Actividad Vinculada</label>
+                        <select class="form-select" id="ihActividad">
+                            <option value="">General (Sin actividad)</option>
+                            ${DB.actividades.filter(a => (a.estado || a.Estado) === 'En Curso').map(a =>
+                `<option value="${a.ID}">${a.Tipo} - ${getTramoName(a.Tramo)}</option>`
+            ).join('')}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Descripción de la Inspección *</label>
+                        <textarea class="form-textarea" id="ihDesc" placeholder="Estado de herramientas, obsolescencia, daños..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Estado General</label>
+                        <select class="form-select" id="ihEstado">
+                            <option value="Bueno">Bueno</option>
+                            <option value="Regular">Regular</option>
+                            <option value="Malo">Malo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Evidencia Fotográfica</label>
+                        <input type="file" class="form-input" id="ihEvidencia" accept="image/*" capture="environment">
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="Pages.submitInspeccionHerramientas()">✓ Guardar Inspección</button>
+                </div>
+            `);
+        },
+
+        submitInspeccionHerramientas() {
+            const desc = $('ihDesc').value;
+            const estado = $('ihEstado').value;
+            const actId = $('ihActividad').value;
+            if (!desc) return toast('Descripción requerida', 'error');
+
+            if (!IS_GAS) {
+                DB.inspecciones = DB.inspecciones || [];
+                DB.inspecciones.push({ ID: 'INS-' + Date.now(), Tipo: 'Herramienta', Descripcion: desc, Estado: estado, ActividadId: actId, Fecha: todayStr() });
+                toast('Inspección guardada (Demo)');
+                return;
+            }
+
+            gasCall('guardarInspeccionHerramienta', {
+                actividadId: actId,
+                descripcion: desc,
+                estado: estado,
+                userId: App.currentUser.id
+            }, (res) => {
+                toast('Inspección guardada');
+                App.refreshData(() => App.navigate('control-desk'));
+            });
+        },
+
+        // ====================================================================================
+        // 3. GENERADOR DE PDF (Nativo)
+        // ====================================================================================
+        generarPDF(id, tipo) {
+            toast('Generando PDF Nativo...', 'info');
+            if (!IS_GAS) return toast('PDF generado (Simulación)');
+
+            gasCall('generarReporteUnitario', { id, tipo, userId: App.currentUser.id }, (res) => {
+                if (res.success) {
+                    window.open(res.url, '_blank');
+                } else {
+                    toast('Error PDF: ' + res.error, 'error');
+                }
+            });
+        },
+
+        // ====================================================================================
+        // 4. ACTOS INSEGUROS
+        // ====================================================================================
+        'actos-inseguros'() {
+            html('pageContent', `
+                <div class="card">
+                    <div class="card-header"><span class="card-title">⚠️ Registrar Acto Inseguro (Amonestación)</span></div>
+                    <div class="form-group">
+                        <label class="form-label">Personal Involucrado *</label>
+                        <select class="form-select" id="aiPersonal">
+                            <option value="">Seleccione...</option>
+                            ${(DB.personalCampo || []).map(p => `<option value="${p.ID}">${p.Nombre || p.nombre}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Infracción *</label>
+                        <select class="form-select" id="aiTipo">
+                            <option value="Falta EPP">Falta EPP</option>
+                            <option value="Uso Incorrecto Herramienta">Uso Incorrecto Herramienta</option>
+                            <option value="Imprudencia">Imprudencia</option>
+                            <option value="Incumplimiento Procedimiento">Incumplimiento de Procedimiento</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Descripción *</label>
+                        <textarea class="form-textarea" id="aiDesc" placeholder="Describa el acto inseguro observado..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Severidad</label>
+                        <select class="form-select" id="aiSeveridad">
+                            <option value="Leve">Leve</option>
+                            <option value="Grave">Grave</option>
+                            <option value="Muy Grave">Muy Grave</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Evidencia</label>
+                        <input type="file" class="form-input" id="aiEvidencia" accept="image/*" capture="environment">
+                    </div>
+                    <button class="btn btn-danger btn-block" onclick="Pages.submitActoInseguro()">⚠ Registrar Amonestación</button>
+                </div>
+            `);
+        },
+
+        submitActoInseguro() {
+            const pers = $('aiPersonal').value;
+            if (!pers) return toast('Seleccione personal', 'error');
+            const desc = $('aiDesc').value;
+            if (!desc) return toast('Descripción requerida', 'error');
+
+            if (!IS_GAS) {
+                DB.actosInseguros = DB.actosInseguros || [];
+                DB.actosInseguros.push({ ID: 'AI-' + Date.now(), PersonalId: pers, Tipo: $('aiTipo').value, Desc: desc, Severidad: $('aiSeveridad').value, Fecha: todayStr() });
+                toast('Amonestación registrada (Demo)');
+                return;
+            }
+
+            gasCall('registrarAmonestacion', {
+                personalId: pers,
+                tipo: $('aiTipo').value,
+                desc: desc,
+                severidad: $('aiSeveridad').value,
+                userId: App.currentUser.id
+            }, (res) => {
+                toast('Amonestación registrada');
+                App.refreshData(() => App.navigate('control-desk'));
+            });
+        },
+
+        // ====================================================================================
+        // 5. ACCIDENTES / INCIDENTES
+        // ====================================================================================
+        'accidentes'() {
+            html('pageContent', `
+                <div class="card">
+                    <div class="card-header"><span class="card-title">🚨 Reporte de Accidente / Incidente</span></div>
+                    <div class="alert-strip alert-red">
+                        <strong>IMPORTANTE:</strong> En caso de emergencia, active protocolos de primeros auxilios PRIMERO.
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Evento *</label>
+                        <select class="form-select" id="accTipo">
+                            <option value="Accidente">Accidente</option>
+                            <option value="Incidente">Incidente</option>
+                            <option value="Emergencia">Emergencia</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Descripción de los hechos *</label>
+                        <textarea class="form-textarea" id="accDesc" rows="4" placeholder="Detalle circunstancias, personas involucradas, ubicación..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Personas Afectadas</label>
+                            <input type="number" class="form-input" id="accAfectados" value="0" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Primeros Auxilios</label>
+                            <select class="form-select" id="accPrimerosAux">
+                                <option value="No">No necesario</option>
+                                <option value="Si-Básico">Sí — Básicos</option>
+                                <option value="Si-Médico">Sí — Se requirió médico</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Evidencia Fotográfica</label>
+                        <input type="file" class="form-input" id="accEvidencia" accept="image/*" capture="environment">
+                    </div>
+                    <button class="btn btn-danger btn-block" onclick="Pages.submitAccidente()">🚑 Reportar Evento</button>
+                </div>
+            `);
+        },
+
+        submitAccidente() {
+            const tipo = $('accTipo').value;
+            const desc = $('accDesc').value;
+            if (!desc) return toast('Descripción requerida', 'error');
+
+            if (!IS_GAS) {
+                DB.incidentes = DB.incidentes || [];
+                DB.incidentes.push({ ID: 'INC-' + Date.now(), Tipo: tipo, Descripcion: desc, Fecha: todayStr(), Estado: 'Abierto' });
+                toast('Reporte de accidente enviado (Demo)');
+                App.navigate('control-desk');
+                return;
+            }
+
+            const fileInput = $('accEvidencia');
+            const doReport = () => {
+                gasCall('crearIncidente', {
+                    tipo: tipo,
+                    descripcion: desc,
+                    afectados: Number($('accAfectados').value) || 0,
+                    primerosAuxilios: $('accPrimerosAux').value,
+                    userId: App.currentUser.id,
+                    estado: 'Abierto'
+                }, (res) => {
+                    toast('Reporte enviado. Investigando...');
+                    App.refreshData(() => App.navigate('control-desk'));
+                });
+            };
+
+            if (fileInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    gasCall('subirEvidencia', { tipo: 'Accidente', entidadId: 'INC-' + Date.now(), foto: evt.target.result, userId: App.currentUser.id }, () => doReport());
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else { doReport(); }
+        },
+
+        // ====================================================================================
+        // 6. PROGRAMA DE SALUD Y SIMULACROS (Nuevos Módulos)
+        // ====================================================================================
+        'salud-ocupacional'() {
+            html('pageContent', `
+                <div class="card">
+                    <div class="card-header"><span class="card-title">🩺 Programa de Salud</span></div>
+                    <p style="text-align:center; padding:20px; color:#666">Módulo para registro de exámenes médicos de ingreso y periódicos (En Construcción)</p>
+                </div>
+            `);
+        },
+        'simulacros'() {
+            html('pageContent', `
+                <div class="card">
+                    <div class="card-header"><span class="card-title">📢 Simulacros de Emergencia</span></div>
+                    <button class="btn btn-primary" onclick="toast('Iniciando registro de simulacro...')">Registrar Simulacro</button>
+                </div>
+            `);
+        }
+
+    });
+</script>
+</body>
+</html>
